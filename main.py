@@ -16,6 +16,8 @@ JOKE = (
 
 
 def main() -> None:
+    if "\n" in JOKE or len(JOKE) > 200:
+        raise SystemExit("entry must be a single line of at most 200 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
